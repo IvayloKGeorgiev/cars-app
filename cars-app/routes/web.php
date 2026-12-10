@@ -1,15 +1,22 @@
+
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\CarController;
+use App\Http\Controllers\ManufacturerController;
 
-Route::view('/', 'welcome');
+Route::get('/', [HomeController::class, 'index'])
+    ->name('home');
 
-Route::view('dashboard', 'dashboard')
-    ->middleware(['auth', 'verified'])
-    ->name('dashboard');
+Route::get('/cars', [CarController::class, 'index'])
+    ->name('cars.index');
 
-Route::view('profile', 'profile')
-    ->middleware(['auth'])
-    ->name('profile');
+Route::get('/cars/{car}', [CarController::class, 'show'])
+    ->name('cars.show');
 
-require __DIR__.'/auth.php';
+Route::get('/manufacturers', [ManufacturerController::class, 'index'])
+    ->name('manufacturers.index');
+
+Route::get('/manufacturers/{manufacturer}', [ManufacturerController::class, 'show'])
+    ->name('manufacturers.show');

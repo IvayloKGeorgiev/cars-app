@@ -12,7 +12,7 @@ class CarImage extends Model
         'image_path'
     ];
 
-    public function cars()
+    public function car()
     {
         return $this->belongsTo(Car::class);
     }

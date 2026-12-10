@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('cars', function (Blueprint $table) {
             $table->id();
             $table->foreignId('manufacturer_id')
-                ->constrained(manufacturers)
+                ->constrained('manufacturers')
                 ->restrictOnDelete();
             $table->foreignId('car_model_id')
                 ->constrained('car_models')
