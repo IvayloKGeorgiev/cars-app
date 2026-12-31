@@ -11,7 +11,6 @@
 
 <body class="bg-gray-50 text-gray-800 antialiased">
 
-    <!-- Навигация -->
     <header class="bg-white border-b border-gray-200">
         <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
 
@@ -21,8 +20,7 @@
             </a>
 
             <nav class="flex items-center gap-6 text-sm font-medium">
-                <a href="{{ route('home') }}"
-                   class="text-blue-600">
+                <a href="{{ route('home') }}" class="text-blue-600">
                     Начало
                 </a>
 
@@ -36,19 +34,42 @@
                     Производители
                 </a>
 
-                @if (Route::has('login'))
+                @guest
                     <a href="{{ route('login') }}"
                        class="px-4 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700">
                         Вход
                     </a>
-                @endif
+
+                    <a href="{{ route('register') }}"
+                       class="text-gray-600 hover:text-blue-600">
+                        Регистрация
+                    </a>
+                @else
+                    @if(auth()->user()->isAdmin())
+                        <a href="{{ route('admin.dashboard') }}"
+                           class="px-4 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700">
+                            Администрация
+                        </a>
+                    @endif
+
+                    <span class="text-gray-700">
+                        {{ auth()->user()->name }}
+                    </span>
+
+                    <form action="{{ route('logout') }}" method="POST">
+                        @csrf
+
+                        <button type="submit"
+                                class="text-red-600 hover:text-red-700">
+                            Изход
+                        </button>
+                    </form>
+                @endguest
             </nav>
 
         </div>
     </header>
 
-
-    <!-- Основна секция -->
     <main class="max-w-7xl mx-auto px-6 py-16">
 
         <section class="text-center max-w-3xl mx-auto mb-16">
@@ -69,8 +90,6 @@
 
         </section>
 
-
-        <!-- Последно добавени автомобили -->
         <section>
 
             <div class="flex items-center justify-between mb-8">
@@ -92,34 +111,26 @@
 
             </div>
 
-
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
 
                 @forelse ($cars as $car)
 
                     <div class="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-md transition">
 
-                        <!-- Снимка -->
                         @if ($car->images->isNotEmpty())
-
                             <img
                                 src="{{ asset('storage/' . $car->images->first()->image_path) }}"
                                 alt="{{ $car->manufacturer->name }} {{ $car->carModel->name }}"
                                 class="w-full h-52 object-cover"
                             >
-
                         @else
-
                             <div class="w-full h-52 bg-gray-100 flex items-center justify-center">
                                 <span class="text-gray-400 text-sm">
                                     Няма налична снимка
                                 </span>
                             </div>
-
                         @endif
 
-
-                        <!-- Информация -->
                         <div class="p-5">
 
                             <h3 class="text-xl font-semibold text-gray-900">
@@ -185,16 +196,10 @@
 
     </main>
 
-
-    <!-- Footer -->
     <footer class="border-t border-gray-200 bg-white mt-16">
-
         <div class="max-w-7xl mx-auto px-6 py-6 text-center text-sm text-gray-500">
-
             © {{ date('Y') }} AutoCatalog. Всички права запазени.
-
         </div>
-
     </footer>
 
 </body>
