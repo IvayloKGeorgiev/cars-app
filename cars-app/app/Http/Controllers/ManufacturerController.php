@@ -8,14 +8,23 @@ class ManufacturerController extends Controller
 {
     public function index()
     {
-        $manufacturers = Manufacturer::with('carModels')->get();
+        $manufacturers = Manufacturer::withCount([
+            'cars',
+            'carModels'
+        ])
+            ->orderBy('name')
+            ->get();
 
         return view('manufacturers.index', compact('manufacturers'));
     }
 
     public function show(Manufacturer $manufacturer)
     {
-        $manufacturer->load(['carModels', 'cars']);
+        $manufacturer->load([
+            'carModels',
+            'cars.carModel',
+            'cars.images'
+        ]);
 
         return view('manufacturers.show', compact('manufacturer'));
     }
