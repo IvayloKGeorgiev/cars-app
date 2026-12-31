@@ -43,7 +43,7 @@ class ManufacturerController extends Controller
     public function show(Manufacturer $manufacturer)
     {
         $manufacturer->load([
-            'carModels',
+            'carModels.cars',
             'cars.carModel'
         ]);
 

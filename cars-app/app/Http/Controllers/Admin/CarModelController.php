@@ -51,7 +51,7 @@ class CarModelController extends Controller
     {
         $carModel->load([
             'manufacturer',
-            'cars.images'
+            'cars'
         ]);
 
         return view('admin.car-models.show', compact('carModel'));

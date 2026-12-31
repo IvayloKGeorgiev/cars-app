@@ -13,7 +13,7 @@ class ManufacturerController extends Controller
             'carModels'
         ])
             ->orderBy('name')
-            ->get();
+            ->paginate(12);
 
         return view('manufacturers.index', compact('manufacturers'));
     }
